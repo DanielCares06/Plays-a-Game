@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.playsagame.playsagame.controller.FormularioController"
+      stylesheets="@estilos.css" styleClass="raiz" spacing="12" prefWidth="460">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="Datos de la sesión" styleClass="titulo"/>
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Código" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="SES-001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="RUT" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="12345678-9" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Celular" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCelular" promptText="9 dígitos" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Juego" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtJuego" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Horas" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbHoras" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Modelo" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbModelo" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <Label text="Jugadores" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbJugadores" maxWidth="Infinity" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+        <Label text="Equipo" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEquipo" maxWidth="Infinity" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+        <Label text="Accesorio" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbAccesorio" maxWidth="Infinity" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+    </GridPane>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Guardar" onAction="#guardar"/>
+        <Button text="Cancelar" onAction="#cancelar"/>
+    </HBox>
+</VBox>

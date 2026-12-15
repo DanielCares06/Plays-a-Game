@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.playsagame.playsagame.controlador.PrincipalController"
+            stylesheets="@estilos.css" styleClass="raiz">
+    <top>
+        <VBox spacing="10">
+            <padding><Insets top="15" right="15" bottom="10" left="15"/></padding>
+            <Label text="Play's a Game" styleClass="titulo"/>
+            <TextField fx:id="txtBuscar" promptText="Buscar por código, RUT o nombre del cliente"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código"/>
+                <TableColumn fx:id="colTipo" text="Tipo"/>
+                <TableColumn fx:id="colCliente" text="Cliente"/>
+                <TableColumn fx:id="colEstado" text="Estado"/>
+                <TableColumn fx:id="colTotal" text="Total a pagar"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding><Insets top="10" right="15" bottom="15" left="15"/></padding>
+            <Button text="Nueva sesión" onAction="#nueva"/>
+            <Button text="Editar" onAction="#editar"/>
+            <Button text="Eliminar" onAction="#eliminar"/>
+            <Button text="Avanzar estado" onAction="#avanzarEstado"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -8,12 +8,12 @@ import java.sql.SQLException;
 
 public class SesionDAOMySQL implements SesionDAO{
     private static final String SELECT_BASE =
-            "SELECT s.CODIGO, s.RUT_CLIENTE, s.NOMBRE_JUEGO, s.HORAS, s.ESTADO, s.TIPO, s.MODELO, s.JUGADORES, s.EQUIPO, s.ACCESORIO, c.NOMBRE, c.CELULAR"
+            "SELECT s.CODIGO, s.RUT_CLIENTE, s.NOMBRE_JUEGO, s.HORAS, s.ESTADO, s.TIPO, s.MODELO, s.JUGADORES, s.EQUIPO, s.ACCESORIO, c.NOMBRE, c.CELULAR "
             + "FROM sesion s JOIN cliente c ON s.RUT_CLIENTE = c.RUT";
 
     @Override
     public void insertar(Sesion sesion) throws SQLException {
-        String sql = "INSERT INTO sesion (CODIGO, RUT_CLIENTE, NOMBRE_JUEGO, HORAS, ESTADO, TIPO, MODELO, JUGADORES, EQUIPO, ACCESORIO)"
+        String sql = "INSERT INTO sesion (CODIGO, RUT_CLIENTE, NOMBRE_JUEGO, HORAS, ESTADO, TIPO, MODELO, JUGADORES, EQUIPO, ACCESORIO) "
                     + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection con = ConexionBD.getConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -37,6 +37,32 @@ public class SesionDAOMySQL implements SesionDAO{
                 ps.setString(9, p.getEquipo());
                 ps.setString(10, p.getAccesorio());
             }
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void actualizar(Sesion sesion) throws SQLException {
+        String sql = "UPDATE sesion SET NOMBRE_JUEGO=?, HORAS=?, ESTADO=?, MODELO=?, JUGADORES=?, EQUIPO=?, ACCESORIO=? WHERE CODIGO=?";
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, sesion.getJuego());
+            ps.setInt(2, sesion.getHoras());
+            ps.setString(3, sesion.getEstado());
+            if (sesion instanceof SesionConsola) {
+                SesionConsola c = (SesionConsola) sesion;
+                ps.setString(4, c.getModelo());
+                ps.setInt(5, c.getJugadores());
+                ps.setNull(6, Types.VARCHAR);
+                ps.setNull(7, Types.VARCHAR);
+            } else {
+                SesionComputador p = (SesionComputador) sesion;
+                ps.setNull(4, Types.VARCHAR);
+                ps.setNull(5, Types.INTEGER);
+                ps.setString(6, p.getEquipo());
+                ps.setString(7, p.getAccesorio());
+            }
+            ps.setString(8, sesion.getCodigo());
             ps.executeUpdate();
         }
     }

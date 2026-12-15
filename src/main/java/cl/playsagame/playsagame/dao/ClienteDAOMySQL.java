@@ -1,6 +1,9 @@
 package cl.playsagame.playsagame.dao;
 
-public class ClienteDAOMySQL {
+import cl.playsagame.playsagame.model.Cliente;
+import java.sql.*;
+
+public class ClienteDAOMySQL implements ClienteDAO{
     @Override
     public void insertar(Cliente cliente) throws SQLException {
         String sql = "INSERT INTO cliente (RUT, NOMBRE, CELULAR) VALUES (?, ?, ?)";
