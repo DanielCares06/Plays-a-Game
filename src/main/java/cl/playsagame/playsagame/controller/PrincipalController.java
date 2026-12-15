@@ -117,7 +117,9 @@ public class PrincipalController {
             try {
                 repositorio.eliminar(sesion.getCodigo());
                 cargarDatos();
-            } catch (SQLException e) {
+            } catch (IllegalStateException e){
+                mostrarAviso(e.getMessage());
+            }catch (SQLException e) {
                 mostrarError("No se pudo eliminar: " + e.getMessage());
             }
         }
@@ -131,8 +133,7 @@ public class PrincipalController {
             return;
         }
         try {
-            sesion.avanzarEstado();
-            repositorio.actualizar(sesion);
+            repositorio.avanzarEstado(sesion.getCodigo());
             cargarDatos();
         } catch (IllegalStateException e) {
             mostrarAviso(e.getMessage());

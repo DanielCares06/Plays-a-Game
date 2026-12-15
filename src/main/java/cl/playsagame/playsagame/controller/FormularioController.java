@@ -94,7 +94,7 @@ public class FormularioController {
                 actualizarExistente();
             }
             cerrar();
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | IllegalStateException e) {
             mostrarAviso(e.getMessage());
         } catch (SQLException e) {
             mostrarError("Error en la base de datos: " + e.getMessage());
