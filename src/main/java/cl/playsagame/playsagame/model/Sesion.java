@@ -81,4 +81,14 @@ public abstract class Sesion implements Promocion {
     public int calcularTotal() {
         return (precioBase() + calcularExtras()) * horas;
     }
+
+    public void avanzarEstado() {
+        if (estado.equals("Reservada")) {
+            estado = "En juego";
+        } else if (estado.equals("En juego")) {
+            estado = "Finalizada";
+        } else {
+            throw new IllegalStateException("La sesión ya está en el último estado");
+        }
+    }
 }

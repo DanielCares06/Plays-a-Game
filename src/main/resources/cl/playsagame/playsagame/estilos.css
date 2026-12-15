@@ -1,0 +1,9 @@
+.raiz { -fx-background-color: #1e272f; }
+.titulo { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #00e5ff; }
+.label { -fx-text-fill: white; }
+.button { -fx-background-color: #6200ea; -fx-text-fill: white; -fx-cursor: hand; }
+.button:hover { -fx-background-color: #7c4dff; }
+.table-row-cell.fila-reservada { -fx-background-color: #ece010; }
+.table-row-cell.fila-juego { -fx-background-color: #23da2e; }
+.table-row-cell.fila-finalizada { -fx-background-color: #df0707; }
+.table-row-cell:selected { -fx-background-color: #7c4dff; }
