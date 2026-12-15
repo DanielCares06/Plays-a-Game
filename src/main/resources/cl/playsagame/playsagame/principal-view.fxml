@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.playsagame.playsagame.controlador.PrincipalController"
+            fx:controller="cl.playsagame.playsagame.controller.PrincipalController"
             stylesheets="@estilos.css" styleClass="raiz">
     <top>
         <VBox spacing="10">
